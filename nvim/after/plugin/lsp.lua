@@ -1,26 +1,37 @@
+-- Global diagnostic / error navigation (<leader>e)
+vim.keymap.set("n", "<leader>en", function()
+  vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Go to next error" })
+vim.keymap.set("n", "<leader>ep", function()
+  vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Go to previous error" })
+vim.keymap.set("n", "<leader>ed", function()
+  vim.diagnostic.open_float()
+end, { desc = "Show error diagnostic float" })
+
 vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP actions',
   callback = function(event)
-    local opts = {buffer = event.buf, remap = false}
+    local function opts(desc)
+      return { buffer = event.buf, remap = false, desc = desc }
+    end
 
-    vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
-    vim.keymap.set("n", "gy", function() vim.lsp.buf.type_definition() end, opts)
-    vim.keymap.set("n", "gi", function() vim.lsp.buf.implementation() end, opts)
-    vim.keymap.set("n", "K", function() vim.lsp.buf.hover() end, opts)
-    vim.keymap.set("n", "<leader>vws", function() vim.lsp.buf.workspace_symbol() end, opts)
-    vim.keymap.set("n", "<leader>vd", function() vim.diagnostic.open_float() end, opts)
-    vim.keymap.set("n", "<leader>vn", function() vim.diagnostic.goto_next() end, opts)
-    vim.keymap.set("n", "<leader>vp", function() vim.diagnostic.goto_prev() end, opts)
-    vim.keymap.set("n", "<leader>vca", function() vim.lsp.buf.code_action() end, opts)
-    vim.keymap.set("n", "<leader>vrr", function() vim.lsp.buf.references() end, opts)
-    vim.keymap.set("n", "<leader>vrn", function() vim.lsp.buf.rename() end, opts)
+    -- Go to Code
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
+    vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts("Go to declaration"))
+    vim.keymap.set("n", "gy", vim.lsp.buf.type_definition, opts("Go to type definition"))
+    vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts("Go to implementation"))
+    vim.keymap.set("n", "K", vim.lsp.buf.hover, opts("Show hover info"))
 
-    vim.keymap.set("n", "<leader>ah", function() vim.lsp.buf.hover() end, opts)
-    vim.keymap.set("n", "<leader>am", function() vim.lsp.buf.code_action() end, opts)
-    vim.keymap.set("n", "<leader>.", function() vim.lsp.buf.code_action() end, opts)
-    vim.keymap.set("n", "<leader>rn", function() vim.lsp.buf.rename() end, opts)
-    vim.keymap.set("n", "<leader>en", function() vim.diagnostic.goto_next() end, opts)
-    vim.keymap.set("n", "<leader>ep", function() vim.diagnostic.goto_prev() end, opts)
+    -- Actions (<leader>a & <leader>.)
+    vim.keymap.set("n", "<leader>ah", vim.lsp.buf.hover, opts("Show hover info"))
+    vim.keymap.set({ "n", "v" }, "<leader>am", vim.lsp.buf.code_action, opts("Show intentions / code actions"))
+    vim.keymap.set({ "n", "v" }, "<leader>.", vim.lsp.buf.code_action, opts("Quick fix / intention"))
+    vim.keymap.set("n", "<leader>af", vim.lsp.buf.format, opts("Format buffer"))
+
+    -- Refactoring (<leader>r)
+    vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts("Rename element"))
+    vim.keymap.set({ "n", "v" }, "<leader>rr", vim.lsp.buf.code_action, opts("Refactoring quicklist popup"))
   end,
 })
 
