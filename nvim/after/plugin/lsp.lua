@@ -31,6 +31,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     -- Refactoring (<leader>r)
     vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts("Rename element"))
+    vim.keymap.set({ "n", "v" }, "<leader>rm", function()
+      vim.lsp.buf.code_action({ context = { only = { "refactor.extract" } } })
+    end, opts("Extract method / function"))
+    vim.keymap.set({ "n", "v" }, "<leader>rv", function()
+      vim.lsp.buf.code_action({ context = { only = { "refactor.extract" } } })
+    end, opts("Introduce variable"))
+    vim.keymap.set({ "n", "v" }, "<leader>rf", function()
+      vim.lsp.buf.code_action({ context = { only = { "refactor" } } })
+    end, opts("Introduce field / refactor"))
+    vim.keymap.set("n", "<leader>rs", vim.lsp.buf.signature_help, opts("Signature help"))
     vim.keymap.set({ "n", "v" }, "<leader>rr", vim.lsp.buf.code_action, opts("Refactoring quicklist popup"))
   end,
 })

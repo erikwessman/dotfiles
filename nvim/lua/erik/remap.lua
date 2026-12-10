@@ -13,7 +13,7 @@ vim.keymap.set("n", "N", "Nzzzv", { desc = "Prev search result centered" })
 
 -- Paste / delete without yanking
 vim.keymap.set("x", "<leader>p", [["_dP]], { desc = "Paste without overwriting register" })
-vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
+vim.keymap.set("v", "<leader>d", [["_d]], { desc = "Delete without yanking" })
 
 -- Copy into system clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
@@ -41,9 +41,12 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { silent = true, desc = "Cle
 -- Search & replace word under cursor (moved from <leader>s to avoid prefix conflict with <leader>s* search group)
 vim.keymap.set("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Search & replace word under cursor" })
 
+-- Entire buffer text object (mirrors ideavim set textobj-entire)
+vim.keymap.set({ "o", "x" }, "ae", ":<C-u>normal! ggVG<CR>", { silent = true, desc = "Around entire buffer" })
+vim.keymap.set({ "o", "x" }, "ie", ":<C-u>normal! ggVG<CR>", { silent = true, desc = "Inside entire buffer" })
+
 -- Misc utilities
 vim.keymap.set("n", "Q", "<nop>")
-vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>", { desc = "Tmux sessionizer" })
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true, desc = "Make current file executable" })
 vim.keymap.set("n", "<leader><leader>", function()
     vim.cmd("so")

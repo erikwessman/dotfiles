@@ -33,7 +33,27 @@ require("lazy").setup({
 
   "nvim-tree/nvim-web-devicons",
 
-  "liuchengxu/vim-which-key",
+  {
+    "folke/which-key.nvim",
+    event = "VeryLazy",
+    opts = {
+      spec = {
+        { "<leader>a", group = "Actions" },
+        { "<leader>e", group = "Errors" },
+        { "<leader>f", group = "Files" },
+        { "<leader>g", group = "Git" },
+        { "<leader>h", group = "Harpoon" },
+        { "<leader>o", group = "Open panels" },
+        { "<leader>r", group = "Refactors" },
+        { "<leader>s", group = "Search" },
+        { "<leader>w", group = "Windows" },
+      },
+    },
+  },
+
+  "tommcdo/vim-exchange",
+
+  "vim-scripts/argtextobj.vim",
 
   "tpope/vim-fugitive",
 

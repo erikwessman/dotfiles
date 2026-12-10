@@ -1,14 +1,20 @@
 local builtin = require('telescope.builtin')
 
--- Search (<leader>s)
+-- Search (<leader>s) & ripgrep directory search
 vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = "Search files" })
-vim.keymap.set('n', '<leader>sp', builtin.live_grep, { desc = "Search project" })
+vim.keymap.set('n', '<leader>sp', builtin.live_grep, { desc = "Search project (ripgrep)" })
 vim.keymap.set('n', '<leader>sa', builtin.builtin, { desc = "Search everywhere (all pickers)" })
-vim.keymap.set('n', '<leader>sw', builtin.grep_string, { desc = "Search word under cursor" })
+vim.keymap.set('n', '<leader>sw', builtin.grep_string, { desc = "Search word under cursor (ripgrep)" })
 vim.keymap.set('n', '<leader>ss', builtin.lsp_dynamic_workspace_symbols, { desc = "Search workspace symbols" })
 vim.keymap.set('n', '<leader>sb', builtin.buffers, { desc = "Search open buffers" })
 vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = "Search help tags" })
 vim.keymap.set('n', '<C-p>', builtin.git_files, { desc = "Search git files" })
+vim.keymap.set('n', '<C-f>', function()
+  local search = vim.fn.input("Grep > ")
+  if search ~= "" then
+    builtin.grep_string({ search = search })
+  end
+end, { desc = "Grep project (ripgrep)" })
 
 -- File navigation (<leader>f)
 vim.keymap.set('n', '<leader>ff', builtin.oldfiles, { desc = "Recent files" })
